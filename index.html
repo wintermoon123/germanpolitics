@@ -1,605 +1,109 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>德国历史政治派系测试</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Georgia', 'Times New Roman', serif;
-        }
-
-        body {
-            background: #1a1a2e;
-            color: #e0e0e0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background: #16213e;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
-            padding: 40px;
-            text-align: center;
-            border-bottom: 3px solid #e94560;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            color: #e94560;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        .header p {
-            color: #a0a0a0;
-            font-style: italic;
-        }
-
-        .content {
-            padding: 40px;
-        }
-
-        .start-screen {
-            text-align: center;
-        }
-
-        .start-screen h2 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #e94560;
-        }
-
-        .start-screen p {
-            line-height: 1.8;
-            margin-bottom: 30px;
-            color: #c0c0c0;
-        }
-
-        .btn {
-            background: #e94560;
-            color: white;
-            border: none;
-            padding: 14px 40px;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
-
-        .btn:hover {
-            background: #ff6b6b;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
-        }
-
-        .question {
-            display: none;
-        }
-
-        .question.active {
-            display: block;
-        }
-
-        .question-number {
-            color: #e94560;
-            font-size: 14px;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .question-text {
-            font-size: 20px;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option {
-            background: #0f3460;
-            border: 2px solid transparent;
-            padding: 16px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            line-height: 1.5;
-        }
-
-        .option:hover {
-            border-color: #e94560;
-            background: #1a4a7a;
-        }
-
-        .progress-bar {
-            height: 4px;
-            background: #0f3460;
-            margin-bottom: 30px;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #e94560;
-            width: 0%;
-            transition: width 0.5s;
-        }
-
-        .result {
-            display: none;
-        }
-
-        .result.active {
-            display: block;
-        }
-
-        .result-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .result-header h2 {
-            color: #e94560;
-            font-size: 26px;
-            margin-bottom: 5px;
-        }
-
-        .result-header .subtitle {
-            color: #a0a0a0;
-            font-style: italic;
-        }
-
-        .main-faction {
-            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            border: 2px solid #e94560;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .main-faction h3 {
-            color: #e94560;
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .main-faction .faction-en {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .main-faction p {
-            line-height: 1.7;
-            color: #d0d0d0;
-        }
-
-        .similar-factions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .similar-card {
-            background: #0f3460;
-            border-radius: 8px;
-            padding: 18px;
-            border-left: 3px solid #e94560;
-        }
-
-        .similar-card h4 {
-            color: #e94560;
-            margin-bottom: 8px;
-            font-size: 16px;
-        }
-
-        .similar-card p {
-            font-size: 13px;
-            color: #b0b0b0;
-            line-height: 1.5;
-        }
-
-        .dimensions {
-            margin-bottom: 30px;
-        }
-
-        .dimensions h3 {
-            color: #e94560;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-
-        .dimension-item {
-            margin-bottom: 15px;
-        }
-
-        .dimension-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-
-        .dimension-bar {
-            height: 8px;
-            background: #0f3460;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .dimension-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #4ecdc4, #e94560);
-            border-radius: 4px;
-        }
-
-        .restart-btn {
-            display: block;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .content {
-                padding: 25px;
-            }
-            .header {
-                padding: 25px;
-            }
-            .similar-factions {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>德国政治光谱测试 · Deutscher Politischer Spektrum-Test</title>
+  <meta name="description" content="通过 21 道情境选择题，测量你在七个政治维度上的立场，找出你最接近的德国历史政治派系。">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>魏玛政治光谱测试</h1>
-            <p>探寻你属于1920年代德国的哪个政治派系</p>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="app">
+
+    <!-- ============ 首页 ============ -->
+    <section id="screen-intro" class="screen is-active">
+      <div class="intro-head">
+        <p class="eyebrow">DEUTSCHE POLITISCHE SPEKTREN · 历史政治性格测试</p>
+        <h1>你属于<br><span class="accent">德国政治光谱</span>的哪一侧？</h1>
+        <p class="lead">
+          21 道情境题，七个维度。没有标准答案，只有你的选择。
+          完成后将得到 <strong>1 个最接近</strong> 与 <strong>2 个较为接近</strong> 的德国历史政治派系。
+        </p>
+      </div>
+
+      <div class="dimension-grid" id="dimension-grid"></div>
+
+      <div class="intro-foot">
+        <button id="start-btn" class="btn btn-primary">开始测试 <span aria-hidden="true">→</span></button>
+        <p class="hint">预计用时 4–6 分钟 · 无需注册 · 结果不会上传</p>
+      </div>
+
+      <p class="disclaimer">
+        本测试为历史知识普及工具，派系定位基于政治思想史的简化模型，不构成政治立场评价。
+      </p>
+    </section>
+
+    <!-- ============ 答题页 ============ -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-top">
+        <div class="progress-meta">
+          <span id="q-progress">1 / 21</span>
+          <span id="q-dim" class="dim-tag">维度 1 / 7</span>
         </div>
-        <div class="content">
-            <!-- 开始界面 -->
-            <div class="start-screen" id="startScreen">
-                <h2>欢迎来到魏玛共和国</h2>
-                <p>
-                    1919-1933年的魏玛共和国，是德国历史上政治派系最为纷繁复杂的时期。
-                    从极左的共产党到极右的纳粹党，七个主要政党在议会中激烈博弈。
-                    <br><br>
-                    回答以下10道情境题，我们将分析你在五大维度上的立场，
-                    找出你最接近的历史政治派系。
-                </p>
-                <button class="btn" onclick="startTest()">开始测试</button>
-            </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
 
-            <!-- 题目区域 -->
-            <div id="questionArea">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <div id="questionsContainer"></div>
-            </div>
+      <div class="question-card">
+        <p class="question-label">情境</p>
+        <h2 id="q-scene"></h2>
+        <div id="q-options" class="options"></div>
+      </div>
 
-            <!-- 结果界面 -->
-            <div class="result" id="resultScreen">
-                <div class="result-header">
-                    <h2>测试结果</h2>
-                    <p class="subtitle">你的政治光谱定位</p>
-                </div>
+      <div class="quiz-bottom">
+        <button id="back-btn" class="btn btn-ghost" disabled>← 上一题</button>
+        <span class="auto-hint">选择后自动进入下一题</span>
+      </div>
+    </section>
 
-                <div class="dimensions">
-                    <h3>五大维度得分</h3>
-                    <div id="dimensionsContainer"></div>
-                </div>
+    <!-- ============ 结果页 ============ -->
+    <section id="screen-result" class="screen">
+      <div class="result-head">
+        <p class="eyebrow">DEIN ERGEBNIS · 测试结果</p>
+        <h2>你最接近的政治派系是</h2>
+      </div>
 
-                <div class="main-faction" id="mainFaction">
-                </div>
+      <div id="match-cards" class="match-cards"></div>
 
-                <h3 style="color: #e94560; margin-bottom: 15px; font-size: 18px;">相近派系</h3>
-                <div class="similar-factions" id="similarFactions">
-                </div>
-
-                <button class="btn restart-btn" onclick="restartTest()">重新测试</button>
-            </div>
+      <div class="viz-grid">
+        <div class="viz-card">
+          <h3>七维立场图谱</h3>
+          <p class="viz-sub">你的答案轮廓 vs. 最接近派系的理想轮廓</p>
+          <div id="radar-container" class="radar-container"></div>
+          <div class="legend">
+            <span><i class="legend-dot me"></i>你的立场</span>
+            <span><i class="legend-dot match"></i>最接近派系</span>
+          </div>
         </div>
-    </div>
 
-    <script>
-        // 五大维度：经济(左-右)、社会(进步-保守)、民族(国际-民族)、宗教(世俗-宗教)、政体(民主-威权)
-        const dimensions = ['economy', 'society', 'nation', 'religion', 'authority'];
-        const dimensionNames = {
-            economy: ['左翼平等', '右翼自由'],
-            society: ['激进进步', '传统保守'],
-            nation: ['国际主义', '民族主义'],
-            religion: ['世俗化', '宗教至上'],
-            authority: ['议会民主', '威权集权']
-        };
+        <div class="viz-card">
+          <h3>在光谱上的位置</h3>
+          <p class="viz-sub">横轴：国家干预 → 自由市场　纵轴：权威 → 个人自由</p>
+          <div id="map-container" class="map-container"></div>
+        </div>
+      </div>
 
-        // 七大派系基准坐标 (0-10)
-        const factions = {
-            KPD: {
-                name: '德国共产党',
-                en: 'Kommunistische Partei Deutschlands (KPD)',
-                desc: '你信仰科学社会主义与无产阶级革命，主张推翻资本主义制度，建立苏维埃式的无产阶级专政。你反对帝国主义战争，支持国际工人运动，对魏玛议会民主持批判态度。',
-                scores: { economy: 1, society: 2, nation: 1, religion: 0, authority: 4 }
-            },
-            SPD: {
-                name: '德国社会民主党',
-                en: 'Sozialdemokratische Partei Deutschlands (SPD)',
-                desc: '你是坚定的社会民主主义者，支持议会民主与福利国家，主张通过改良而非革命实现社会公平。你是魏玛共和国的中坚支持者，既反对右翼保守势力，也反对左翼暴力革命。',
-                scores: { economy: 3, society: 3, nation: 4, religion: 2, authority: 2 }
-            },
-            DDP: {
-                name: '德国民主党',
-                en: 'Deutsche Demokratische Partei (DDP)',
-                desc: '你是自由主义者，信仰个人自由与宪政民主，支持经济自由与社会进步。你主张政教分离，拥护魏玛宪法，是共和制度的坚定捍卫者，代表进步资产阶级的立场。',
-                scores: { economy: 5, society: 2, nation: 5, religion: 3, authority: 2 }
-            },
-            Zentrum: {
-                name: '天主教中央党',
-                en: 'Zentrumspartei',
-                desc: '你以天主教信仰为核心，主张教会在社会与教育中扮演重要角色。你支持议会民主，在左右之间保持中间立场，是魏玛历届联合政府的关键力量，注重保护天主教徒权益。',
-                scores: { economy: 5, society: 6, nation: 5, religion: 9, authority: 3 }
-            },
-            DVP: {
-                name: '德国人民党',
-                en: 'Deutsche Volkspartei (DVP)',
-                desc: '你是保守自由主义者，支持经济自由放任与工业资产阶级利益，主张强大的国家与稳健的财政。你虽接受共和制，但内心怀念帝国传统，在外交上持民族主义立场。',
-                scores: { economy: 8, society: 5, nation: 6, religion: 5, authority: 4 }
-            },
-            DNVP: {
-                name: '德国民族人民党',
-                en: 'Deutschnationale Volkspartei (DNVP)',
-                desc: '你是极端民族主义与君主主义者，反对魏玛共和国，希望复辟霍亨索伦王朝。你推崇传统价值观与军国主义，反对《凡尔赛和约》，代表容克贵族与保守军界的利益。',
-                scores: { economy: 7, society: 9, nation: 9, religion: 7, authority: 6 }
-            },
-            NSDAP: {
-                name: '民族社会主义德意志工人党',
-                en: 'Nationalsozialistische Deutsche Arbeiterpartei (NSDAP)',
-                desc: '你信奉极端民族主义与领袖原则，主张建立强大的集权国家，废除议会民主。你强调德意志民族的优越性，反对凡尔赛体系，信奉领袖独裁与全民动员的一体化国家。',
-                scores: { economy: 4, society: 9, nation: 10, religion: 3, authority: 10 }
-            }
-        };
+      <div class="viz-card scores-card">
+        <h3>维度得分</h3>
+        <div id="score-bars" class="score-bars"></div>
+      </div>
 
-        // 10道题目
-        const questions = [
-            {
-                text: '国家的经济制度应该如何设计？',
-                options: [
-                    { text: '废除私有制，由工人阶级掌握生产资料，实行计划经济', scores: { economy: 0, society: 1, nation: 1, religion: 0, authority: 3 } },
-                    { text: '保留市场经济，但征收高额累进税，建立完善的社会保障体系', scores: { economy: 3, society: 2, nation: 4, religion: 2, authority: 2 } },
-                    { text: '维护自由市场秩序，同时通过立法保障劳工基本权益', scores: { economy: 6, society: 4, nation: 5, religion: 4, authority: 3 } },
-                    { text: '完全自由放任，国家不应干预经济运行，由市场决定一切', scores: { economy: 10, society: 6, nation: 6, religion: 5, authority: 3 } }
-                ]
-            },
-            {
-                text: '对于《凡尔赛和约》，你的态度是？',
-                options: [
-                    { text: '这是帝国主义的分赃，全世界无产者应该联合起来反对一切战争', scores: { economy: 1, society: 1, nation: 0, religion: 0, authority: 2 } },
-                    { text: '条约过于苛刻，但应通过外交谈判逐步修正，而非冒险对抗', scores: { economy: 4, society: 3, nation: 5, religion: 3, authority: 3 } },
-                    { text: '这是国耻，德国必须重整军备，恢复大国地位', scores: { economy: 6, society: 7, nation: 9, religion: 5, authority: 6 } },
-                    { text: '必须彻底撕毁条约，用刀剑为德意志民族夺取生存空间', scores: { economy: 5, society: 9, nation: 10, religion: 3, authority: 10 } }
-                ]
-            },
-            {
-                text: '宗教在国家与社会生活中应该扮演什么角色？',
-                options: [
-                    { text: '宗教是人民的鸦片，应当彻底从公共领域清除，全面世俗化', scores: { economy: 2, society: 1, nation: 2, religion: 0, authority: 3 } },
-                    { text: '政教分离，宗教作为私人事务，不应干预政治与教育', scores: { economy: 5, society: 3, nation: 5, religion: 2, authority: 2 } },
-                    { text: '宗教信仰是社会道德的基石，教会应参与教育与社会福利', scores: { economy: 5, society: 6, nation: 5, religion: 8, authority: 4 } },
-                    { text: '国家与教会应紧密结合，宗教传统是民族精神的核心', scores: { economy: 6, society: 9, nation: 8, religion: 10, authority: 6 } }
-                ]
-            },
-            {
-                text: '你认为最理想的政治体制是？',
-                options: [
-                    { text: '苏维埃式的无产阶级专政，由工人阶级直接掌权', scores: { economy: 1, society: 2, nation: 1, religion: 0, authority: 5 } },
-                    { text: '议会民主制，多党竞争，通过选举与协商解决分歧', scores: { economy: 5, society: 3, nation: 5, religion: 4, authority: 1 } },
-                    { text: '强大的议会制政府，但需要一个稳定的行政核心', scores: { economy: 7, society: 6, nation: 7, religion: 6, authority: 4 } },
-                    { text: '一位强有力的领袖，不受议会掣肘，高效地领导国家', scores: { economy: 5, society: 8, nation: 9, religion: 5, authority: 10 } }
-                ]
-            },
-            {
-                text: '对于社会文化与道德观念，你的立场是？',
-                options: [
-                    { text: '打破一切旧传统，彻底解放个人，实现完全的性别平等与性自由', scores: { economy: 2, society: 0, nation: 2, religion: 0, authority: 2 } },
-                    { text: '逐步推进社会改革，包容多元价值观，保障个人自由', scores: { economy: 4, society: 3, nation: 5, religion: 3, authority: 2 } },
-                    { text: '维护传统家庭与道德观，保持社会秩序与文化传承', scores: { economy: 6, society: 7, nation: 7, religion: 7, authority: 5 } },
-                    { text: '必须净化民族文化，清除颓废堕落的外来影响与异端思想', scores: { economy: 4, society: 10, nation: 10, religion: 4, authority: 9 } }
-                ]
-            },
-            {
-                text: '如何看待工人运动与罢工权？',
-                options: [
-                    { text: '工人阶级必须组织起来，通过总罢工乃至革命推翻资本主义', scores: { economy: 0, society: 1, nation: 1, religion: 0, authority: 4 } },
-                    { text: '罢工是工人的合法权利，工会是平衡资本力量的必要存在', scores: { economy: 3, society: 3, nation: 4, religion: 2, authority: 2 } },
-                    { text: '工人有权组织工会，但罢工会损害经济，应尽量通过仲裁解决', scores: { economy: 7, society: 5, nation: 6, religion: 5, authority: 4 } },
-                    { text: '罢工损害国家利益，应当严格限制，工人必须服从民族整体利益', scores: { economy: 5, society: 8, nation: 9, religion: 5, authority: 9 } }
-                ]
-            },
-            {
-                text: '你对德意志民族的看法是？',
-                options: [
-                    { text: '工人没有祖国，全世界无产者联合起来才是正道', scores: { economy: 1, society: 1, nation: 0, religion: 0, authority: 2 } },
-                    { text: '热爱祖国是自然情感，但不应排斥其他民族，应走国际合作道路', scores: { economy: 4, society: 3, nation: 4, religion: 3, authority: 2 } },
-                    { text: '德意志民族有光荣的历史传统，应该在欧洲享有应有地位', scores: { economy: 6, society: 7, nation: 8, religion: 6, authority: 5 } },
-                    { text: '德意志是最优秀的民族，有权统治其他劣等民族', scores: { economy: 5, society: 9, nation: 10, religion: 4, authority: 9 } }
-                ]
-            },
-            {
-                text: '对于魏玛共和国的民主制度，你怎么看？',
-                options: [
-                    { text: '这是资产阶级的虚假民主，本质上还是剥削阶级的统治', scores: { economy: 1, society: 2, nation: 1, religion: 0, authority: 4 } },
-                    { text: '虽然有缺陷，但这是德国目前最好的制度，值得捍卫', scores: { economy: 5, society: 3, nation: 5, religion: 4, authority: 1 } },
-                    { text: '制度本身尚可，但政党太多太乱，需要更强有力的政府', scores: { economy: 7, society: 6, nation: 7, religion: 6, authority: 5 } },
-                    { text: '议会民主就是个笑话，多党制只会分裂和出卖国家', scores: { economy: 5, society: 9, nation: 10, religion: 4, authority: 10 } }
-                ]
-            },
-            {
-                text: '国家应该如何对待私人财产与大企业？',
-                options: [
-                    { text: '没收所有大资本与大企业，实现生产资料公有化', scores: { economy: 0, society: 1, nation: 1, religion: 0, authority: 5 } },
-                    { text: '对大企业征收重税，限制垄断，保护中小企业与劳工利益', scores: { economy: 3, society: 3, nation: 4, religion: 3, authority: 2 } },
-                    { text: '保护私有财产神圣不可侵犯，鼓励企业自由发展与竞争', scores: { economy: 8, society: 5, nation: 6, religion: 5, authority: 3 } },
-                    { text: '私人企业必须服从国家整体战略，为民族利益服务', scores: { economy: 5, society: 8, nation: 9, religion: 4, authority: 9 } }
-                ]
-            },
-            {
-                text: '你认为军队在国家中应该扮演什么角色？',
-                options: [
-                    { text: '废除常备军，代之以工人民兵，军队是阶级压迫的工具', scores: { economy: 1, society: 1, nation: 1, religion: 0, authority: 3 } },
-                    { text: '军队应服从文官政府，用于国防，保持适度规模', scores: { economy: 5, society: 4, nation: 5, religion: 4, authority: 2 } },
-                    { text: '军队是国家的柱石与民族传统的守护者，应享有崇高地位', scores: { economy: 7, society: 7, nation: 8, religion: 6, authority: 6 } },
-                    { text: '整个国家都应该军事化，一切为了战争与扩张做准备', scores: { economy: 5, society: 9, nation: 10, religion: 4, authority: 10 } }
-                ]
-            }
-        ];
+      <div class="result-actions">
+        <button id="copy-btn" class="btn btn-primary">复制结果文本</button>
+        <button id="restart-btn" class="btn btn-ghost">重新测试</button>
+      </div>
 
-        let currentQuestion = 0;
-        let userScores = { economy: 0, society: 0, nation: 0, religion: 0, authority: 0 };
-        let answeredCount = 0;
+      <p class="disclaimer">
+        该结果由简化的欧氏距离模型得出，仅用于历史知识自测与讨论。请将其视为一种思想实验，而非身份标签。
+      </p>
+    </section>
 
-        function startTest() {
-            document.getElementById('startScreen').style.display = 'none';
-            document.getElementById('questionArea').style.display = 'block';
-            renderQuestion();
-        }
+  </main>
 
-        function renderQuestion() {
-            const container = document.getElementById('questionsContainer');
-            const q = questions[currentQuestion];
-            
-            container.innerHTML = `
-                <div class="question active">
-                    <div class="question-number">第 ${currentQuestion + 1} 题 / 共 ${questions.length} 题</div>
-                    <div class="question-text">${q.text}</div>
-                    <div class="options">
-                        ${q.options.map((opt, i) => `
-                            <div class="option" onclick="selectOption(${i})">${opt.text}</div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-            
-            updateProgress();
-        }
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        function selectOption(index) {
-            const option = questions[currentQuestion].options[index];
-            
-            // 累加分数
-            dimensions.forEach(dim => {
-                userScores[dim] += option.scores[dim];
-            });
-            
-            answeredCount++;
-            
-            if (currentQuestion < questions.length - 1) {
-                currentQuestion++;
-                renderQuestion();
-            } else {
-                showResult();
-            }
-        }
-
-        function updateProgress() {
-            const percent = (currentQuestion / questions.length) * 100;
-            document.getElementById('progressFill').style.width = percent + '%';
-        }
-
-        function showResult() {
-            // 计算平均分 (0-10)
-            dimensions.forEach(dim => {
-                userScores[dim] = userScores[dim] / questions.length;
-            });
-
-            // 计算与每个派系的欧氏距离
-            const distances = {};
-            for (const [key, faction] of Object.entries(factions)) {
-                let dist = 0;
-                dimensions.forEach(dim => {
-                    dist += Math.pow(userScores[dim] - faction.scores[dim], 2);
-                });
-                distances[key] = Math.sqrt(dist);
-            }
-
-            // 排序：距离越近越相似
-            const sortedFactions = Object.entries(distances)
-                .sort((a, b) => a[1] - b[1])
-                .map(item => item[0]);
-
-            const mainKey = sortedFactions[0];
-            const similarKeys = sortedFactions.slice(1, 3);
-
-            // 渲染维度条
-            const dimContainer = document.getElementById('dimensionsContainer');
-            dimContainer.innerHTML = dimensions.map(dim => `
-                <div class="dimension-item">
-                    <div class="dimension-label">
-                        <span>${dimensionNames[dim][0]}</span>
-                        <span>${dimensionNames[dim][1]}</span>
-                    </div>
-                    <div class="dimension-bar">
-                        <div class="dimension-fill" style="width: ${userScores[dim] * 10}%"></div>
-                    </div>
-                </div>
-            `).join('');
-
-            // 渲染主派系
-            const mainFaction = factions[mainKey];
-            document.getElementById('mainFaction').innerHTML = `
-                <h3>${mainFaction.name}</h3>
-                <div class="faction-en">${mainFaction.en}</div>
-                <p>${mainFaction.desc}</p>
-            `;
-
-            // 渲染相近派系
-            const similarContainer = document.getElementById('similarFactions');
-            similarContainer.innerHTML = similarKeys.map(key => {
-                const f = factions[key];
-                return `
-                    <div class="similar-card">
-                        <h4>${f.name}</h4>
-                        <p>${f.desc.substring(0, 60)}...</p>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('questionArea').style.display = 'none';
-            document.getElementById('resultScreen').classList.add('active');
-        }
-
-        function restartTest() {
-            currentQuestion = 0;
-            answeredCount = 0;
-            userScores = { economy: 0, society: 0, nation: 0, religion: 0, authority: 0 };
-            
-            document.getElementById('resultScreen').classList.remove('active');
-            document.getElementById('startScreen').style.display = 'block';
-        }
-
-        // 初始化隐藏题目区
-        document.getElementById('questionArea').style.display = 'none';
-    </script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
