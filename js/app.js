@@ -1,5 +1,5 @@
 /* ============================================================
- * 德国政治光谱测试 — 交互与匹配逻辑
+ * 重生之魏玛共和国 — 交互与匹配逻辑
  * ============================================================ */
 
 const $ = (id) => document.getElementById(id);
@@ -261,14 +261,14 @@ function mapSVG(scores, match) {
 function copyResult() {
   const { scores, ranked } = resultCache;
   const lines = [
-    '【德国政治光谱测试结果】',
+    '【重生之魏玛共和国 · 测试结果】',
     `最接近：${ranked[0].name}（${ranked[0].similarity}%）`,
     `较为接近：${ranked[1].name}（${ranked[1].similarity}%）`,
     `次接近：${ranked[2].name}（${ranked[2].similarity}%）`,
     '',
     '七维得分：' + DIMENSIONS.map(d => `${d.short} ${scores[d.key]}`).join(' / '),
     '',
-    '来测测你的：德国政治光谱测试'
+    '来测测你的重生身份：重生之魏玛共和国'
   ];
   const text = lines.join('\n');
   if (navigator.clipboard && window.isSecureContext) {
