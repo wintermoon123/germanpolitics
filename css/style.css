@@ -296,6 +296,32 @@ button { font-family: inherit; }
   line-height: 1.75;
   margin: 0;
 }
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+.figures-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .05em;
+  margin-right: 2px;
+}
+.figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+.figure strong { color: var(--ink); font-weight: 600; }
+.figure em { font-style: normal; font-size: 10px; color: var(--muted); }
 .match-info .period {
   display: inline-block;
   font-size: 11px;
