@@ -40,15 +40,6 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-/* ---------- 首页 ---------- */
-function renderIntro() {
-  $('dimension-grid').innerHTML = DIMENSIONS.map((d, i) => `
-    <div class="dim-chip">
-      <span class="dim-num">${String(i + 1).padStart(2, '0')}</span>
-      <div><strong>${d.short}</strong><span>${d.low} ↔ ${d.high}</span></div>
-    </div>`).join('');
-}
-
 /* ---------- 答题 ---------- */
 function startQuiz() {
   shuffled = shuffle(QUESTIONS.map((q, i) => ({ ...q, oi: i })));
@@ -292,7 +283,6 @@ function fallbackCopy(text) {
 
 /* ---------- 启动 ---------- */
 function init() {
-  renderIntro();
   $('start-btn').addEventListener('click', startQuiz);
   $('back-btn').addEventListener('click', prevQuestion);
   $('restart-btn').addEventListener('click', () => { resultCache = null; showScreen('screen-intro'); });
