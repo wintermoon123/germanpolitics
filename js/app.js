@@ -8,7 +8,6 @@ let shuffled = [];
 let answers = [];
 let current = 0;
 let resultCache = null;
-let locked = false;
 
 const SHORT_NAMES = {
   conservative: '保守主义', nationalliberal: '民族自由', fdp: '自由民主', spd: '社会民主',
@@ -50,7 +49,6 @@ function startQuiz() {
 }
 
 function renderQuestion() {
-  locked = false;
   const q = shuffled[current];
   const dimIndex = DIMENSIONS.findIndex(d => d.key === q.dim) + 1;
 
@@ -59,8 +57,9 @@ function renderQuestion() {
   $('progress-fill').style.width = `${(current / shuffled.length) * 100}%`;
   $('q-scene').textContent = q.scene;
 
+  const picked = answers[current];
   $('q-options').innerHTML = q.options.map((o, i) => `
-    <button class="option" data-value="${o.value}" data-i="${i}">
+    <button class="option${picked === o.value ? ' is-selected' : ''}" data-value="${o.value}" data-i="${i}">
       <span class="option-key">${'ABCD'[i]}</span>
       <span class="option-text">${o.text}</span>
     </button>`).join('');
@@ -70,32 +69,34 @@ function renderQuestion() {
   });
 
   $('back-btn').disabled = current === 0;
+  $('next-btn').disabled = picked == null;
+  $('next-btn').textContent = current === shuffled.length - 1 ? '查看结果 →' : '下一题 →';
 }
 
 function choose(btn) {
-  if (locked) return;
-  locked = true;
   const value = Number(btn.dataset.value);
   answers[current] = value;
 
   $('q-options').querySelectorAll('.option').forEach(b => b.classList.remove('is-selected'));
   btn.classList.add('is-selected');
+  $('next-btn').disabled = false;
+}
 
-  setTimeout(() => {
-    if (current < shuffled.length - 1) {
-      current++;
-      renderQuestion();
-    } else {
-      $('progress-fill').style.width = '100%';
-      resultCache = computeResult();
-      renderResult();
-      showScreen('screen-result');
-    }
-  }, 280);
+function nextQuestion() {
+  if (answers[current] == null) return;
+  if (current < shuffled.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    $('progress-fill').style.width = '100%';
+    resultCache = computeResult();
+    renderResult();
+    showScreen('screen-result');
+  }
 }
 
 function prevQuestion() {
-  if (current > 0 && !locked) {
+  if (current > 0) {
     current--;
     renderQuestion();
   }
@@ -285,6 +286,7 @@ function fallbackCopy(text) {
 function init() {
   $('start-btn').addEventListener('click', startQuiz);
   $('back-btn').addEventListener('click', prevQuestion);
+  $('next-btn').addEventListener('click', nextQuestion);
   $('restart-btn').addEventListener('click', () => { resultCache = null; showScreen('screen-intro'); });
   $('copy-btn').addEventListener('click', copyResult);
 }
