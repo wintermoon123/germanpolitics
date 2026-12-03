@@ -8,6 +8,7 @@ let shuffled = [];
 let answers = [];
 let current = 0;
 let resultCache = null;
+let locked = false;
 
 const SHORT_NAMES = {
   conservative: '保守主义', nationalliberal: '民族自由', fdp: '自由民主', spd: '社会民主',
@@ -49,6 +50,7 @@ function startQuiz() {
 }
 
 function renderQuestion() {
+  locked = false;
   const q = shuffled[current];
   const dimIndex = DIMENSIONS.findIndex(d => d.key === q.dim) + 1;
 
@@ -69,21 +71,21 @@ function renderQuestion() {
   });
 
   $('back-btn').disabled = current === 0;
-  $('next-btn').disabled = picked == null;
-  $('next-btn').textContent = current === shuffled.length - 1 ? '查看结果 →' : '下一题 →';
 }
 
 function choose(btn) {
+  if (locked) return;
+  locked = true;
   const value = Number(btn.dataset.value);
   answers[current] = value;
 
   $('q-options').querySelectorAll('.option').forEach(b => b.classList.remove('is-selected'));
   btn.classList.add('is-selected');
-  $('next-btn').disabled = false;
+
+  setTimeout(nextQuestion, 280);
 }
 
 function nextQuestion() {
-  if (answers[current] == null) return;
   if (current < shuffled.length - 1) {
     current++;
     renderQuestion();
@@ -96,7 +98,7 @@ function nextQuestion() {
 }
 
 function prevQuestion() {
-  if (current > 0) {
+  if (current > 0 && !locked) {
     current--;
     renderQuestion();
   }
@@ -290,7 +292,6 @@ function fallbackCopy(text) {
 function init() {
   $('start-btn').addEventListener('click', startQuiz);
   $('back-btn').addEventListener('click', prevQuestion);
-  $('next-btn').addEventListener('click', nextQuestion);
   $('restart-btn').addEventListener('click', () => { resultCache = null; showScreen('screen-intro'); });
   $('copy-btn').addEventListener('click', copyResult);
 }
