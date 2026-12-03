@@ -23,7 +23,11 @@ const FACTIONS = [
     period: '19 世纪 — 20 世纪初',
     color: '#4a4a4a',
     profile: { liberty: 15, change: 15, individual: 25, market: 40, global: 30, secular: 30, revolution: 15 },
-    desc: '以容克贵族与普鲁士国家为根基，强调权威、秩序与传统。它捍卫君主制与等级社会的价值，对激进变革保持警惕，主张在既有制度框架内维持国家稳定。'
+    desc: '以容克贵族与普鲁士国家为根基，强调权威、秩序与传统。它捍卫君主制与等级社会的价值，对激进变革保持警惕，主张在既有制度框架内维持国家稳定。',
+    figures: [
+      { name: '奥托·冯·俾斯麦', note: '帝国首任宰相' },
+      { name: '威廉一世', note: '德意志皇帝' }
+    ]
   },
   {
     id: 'nationalliberal',
@@ -32,7 +36,11 @@ const FACTIONS = [
     period: '1848 — 1914',
     color: '#c8a415',
     profile: { liberty: 75, change: 65, individual: 70, market: 75, global: 55, secular: 65, revolution: 55 },
-    desc: '1848 年革命的产物，主张宪政、议会统治与经济自由，同时把德意志统一视为核心目标。它介于旧秩序与激进革命之间，相信通过法律与工商业进步塑造现代民族国家。'
+    desc: '1848 年革命的产物，主张宪政、议会统治与经济自由，同时把德意志统一视为核心目标。它介于旧秩序与激进革命之间，相信通过法律与工商业进步塑造现代民族国家。',
+    figures: [
+      { name: '鲁道夫·冯·本尼格森', note: '民族自由党领袖' },
+      { name: '爱德华·拉斯克', note: '议会党团主席' }
+    ]
   },
   {
     id: 'fdp',
@@ -41,7 +49,11 @@ const FACTIONS = [
     period: '1945 — 至今',
     color: '#e8c326',
     profile: { liberty: 92, change: 55, individual: 92, market: 95, global: 78, secular: 85, revolution: 50 },
-    desc: '战后的自由主义代表，把个人权利、法治与自由市场置于首位。它主张小政府、减税与放松管制，在社会议题上偏向开明，在经济议题上坚决反对国家过度干预。'
+    desc: '战后的自由主义代表，把个人权利、法治与自由市场置于首位。它主张小政府、减税与放松管制，在社会议题上偏向开明，在经济议题上坚决反对国家过度干预。',
+    figures: [
+      { name: '汉斯-迪特里希·根舍', note: '长期担任外长' },
+      { name: '瓦尔特·谢尔', note: '联邦总统' }
+    ]
   },
   {
     id: 'spd',
@@ -50,7 +62,11 @@ const FACTIONS = [
     period: '1863 — 至今',
     color: '#c0392b',
     profile: { liberty: 58, change: 65, individual: 38, market: 20, global: 75, secular: 82, revolution: 25 },
-    desc: '起源于工人运动，追求社会公平、福利国家与劳资共决。它接受议会民主与市场经济，但主张国家通过再分配与社会保障矫正不平等，走渐进改良道路。'
+    desc: '起源于工人运动，追求社会公平、福利国家与劳资共决。它接受议会民主与市场经济，但主张国家通过再分配与社会保障矫正不平等，走渐进改良道路。',
+    figures: [
+      { name: '威利·勃兰特', note: '联邦总理' },
+      { name: '奥古斯特·倍倍尔', note: '工人运动领袖' }
+    ]
   },
   {
     id: 'kommunist',
@@ -59,7 +75,11 @@ const FACTIONS = [
     period: '1918 — 至今',
     color: '#8e1b1b',
     profile: { liberty: 25, change: 92, individual: 10, market: 5, global: 85, secular: 92, revolution: 95 },
-    desc: '以马克思主义为理论基点，主张无产阶级国际主义与生产资料公有。它认为旧国家机器必须被彻底打碎，通过革命而非改良实现阶级消亡与社会重构。'
+    desc: '以马克思主义为理论基点，主张无产阶级国际主义与生产资料公有。它认为旧国家机器必须被彻底打碎，通过革命而非改良实现阶级消亡与社会重构。',
+    figures: [
+      { name: '罗莎·卢森堡', note: '斯巴达克同盟领袖' },
+      { name: '卡尔·李卜克内西', note: '斯巴达克同盟领袖' }
+    ]
   },
   {
     id: 'dnvp',
@@ -68,7 +88,11 @@ const FACTIONS = [
     period: '1871 — 1945',
     color: '#2c3e50',
     profile: { liberty: 25, change: 25, individual: 20, market: 35, global: 10, secular: 25, revolution: 30 },
-    desc: '魏玛时期右翼民族主义政党，强调民族共同体高于个人、国家权威与文化传统。它反对凡尔赛体系与议会妥协，主张强有力的国家与德意志民族的外部扩张。'
+    desc: '魏玛时期右翼民族主义政党，强调民族共同体高于个人、国家权威与文化传统。它反对凡尔赛体系与议会妥协，主张强有力的国家与德意志民族的外部扩张。',
+    figures: [
+      { name: '阿尔弗雷德·胡根贝格', note: '党魁、报业巨头' },
+      { name: '保罗·冯·兴登堡', note: '总统，右翼阵营象征' }
+    ]
   },
   {
     id: 'nsdap',
@@ -77,7 +101,11 @@ const FACTIONS = [
     period: '1919 — 1945',
     color: '#3b2f2f',
     profile: { liberty: 5, change: 45, individual: 5, market: 15, global: 0, secular: 50, revolution: 85 },
-    desc: '以种族主义、极权统治与扩张主义为核心，通过煽动民族仇恨与暴力夺权，给欧洲带来毁灭性灾难。此处仅作为历史光谱的极端参照点收录，用于认识极端政治的危险。'
+    desc: '以种族主义、极权统治与扩张主义为核心，通过煽动民族仇恨与暴力夺权，给欧洲带来毁灭性灾难。此处仅作为历史光谱的极端参照点收录，用于认识极端政治的危险。',
+    figures: [
+      { name: '阿道夫·希特勒', note: '元首、总理' },
+      { name: '赫尔曼·戈林', note: '核心领导层' }
+    ]
   },
   {
     id: 'zentrum',
@@ -86,7 +114,11 @@ const FACTIONS = [
     period: '1870 — 至今',
     color: '#7d5a3c',
     profile: { liberty: 45, change: 30, individual: 38, market: 50, global: 50, secular: 20, revolution: 20 },
-    desc: '以天主教社会教义为根基，强调家庭、共同体与人格尊严。战后发展出"社会市场经济"理念：在自由市场效率与国家社会保障之间寻求平衡，重视宗教伦理的公共角色。'
+    desc: '以天主教社会教义为根基，强调家庭、共同体与人格尊严。战后发展出"社会市场经济"理念：在自由市场效率与国家社会保障之间寻求平衡，重视宗教伦理的公共角色。',
+    figures: [
+      { name: '康拉德·阿登纳', note: '联邦总理' },
+      { name: '路德维希·艾哈德', note: '社会市场经济设计者' }
+    ]
   },
   {
     id: 'gruene',
@@ -95,7 +127,11 @@ const FACTIONS = [
     period: '1980 — 至今',
     color: '#3f7d4e',
     profile: { liberty: 72, change: 82, individual: 45, market: 30, global: 88, secular: 70, revolution: 55 },
-    desc: '后物质主义运动的代表，将生态可持续、和平与社会正义置于经济扩张之上。它批判民族国家与消费主义，主张通过生活方式与制度革新推动社会转型，态度开明而激进。'
+    desc: '后物质主义运动的代表，将生态可持续、和平与社会正义置于经济扩张之上。它批判民族国家与消费主义，主张通过生活方式与制度革新推动社会转型，态度开明而激进。',
+    figures: [
+      { name: '约施卡·菲舍尔', note: '外长、绿党领袖' },
+      { name: '里卡达·兴策', note: '联合主席' }
+    ]
   }
 ];
 
