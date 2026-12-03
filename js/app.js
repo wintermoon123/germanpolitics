@@ -140,6 +140,10 @@ function renderResult() {
         <p class="en">${f.en}</p>
         <span class="period">${f.period}</span>
         <p class="desc">${f.desc}</p>
+        <div class="figures">
+          <span class="figures-label">代表人物</span>
+          ${f.figures.map(fig => `<span class="figure"><strong>${fig.name}</strong><em>${fig.note}</em></span>`).join('')}
+        </div>
       </div>
       <div class="match-score">
         <div class="num">${f.similarity}<small>%</small></div>
